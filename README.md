@@ -83,9 +83,9 @@ LANGUAGES
 - [x] Configure Git repository
 - [x] Set up virtual environment
 - [x] Calculate total coding time
-- [ ] Identify the most used language
+- [x] Identify the most used language
 - [ ] Calculate daily goal progress
-- [ ] Format coding time
+- [x] Format coding time
 - [ ] Display daily statistics
 
 ## 🛠️ Tech Stack
