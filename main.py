@@ -1,7 +1,7 @@
 coding_activity: dict[str, list[int]] = {
     "Python": [25, 40, 15, 30],
     "SQL": [15, 20],
-    "Bash": [10, 5],
+    "Bash": [35, 54, 77],
     "JavaScript": [12, 8],
 }
 
@@ -24,6 +24,21 @@ def convert_minutes(total_time: int) -> tuple[int, int]:
     return hours, minutes
 
 
+def get_top_language(activity: dict[str, list[int]]) -> tuple[str, int]:
+    best_language = None
+    best_time = None
+
+    for language, sessions in activity.items():
+        total_time = calculate_total_time(sessions)
+        if best_time is None or total_time > best_time:
+            best_language = language
+            best_time = total_time
+    if best_language is None or best_time is None:
+        return "No activity", 0
+    else:
+        return best_language, best_time
+
+
 for language, sessions in coding_activity.items():
     total_time = calculate_total_time(sessions)
     hours, minutes = convert_minutes(total_time)
@@ -33,3 +48,8 @@ for language, sessions in coding_activity.items():
 daily_time = calculate_daily_time(coding_activity)
 hours, minutes = convert_minutes(daily_time)
 print(f"\nTotal coding time {hours}h {minutes}m")
+
+
+best_language, best_time = get_top_language(coding_activity)
+hours, minutes = convert_minutes(best_time)
+print(f"Top language -> {best_language} ({hours}h {minutes}m)")
