@@ -39,13 +39,23 @@ def get_top_language(activity: dict[str, list[int]]) -> tuple[str, int]:
         return best_language, best_time
 
 
-for language, sessions in coding_activity.items():
-    total_time = calculate_total_time(sessions)
-    hours, minutes = convert_minutes(total_time)
-    print(f"{language} -> {hours}h {minutes}m")
+def calculate_percentage(coding_time: int, total_time: int) -> float:
+    if total_time <= 0:
+        return 0.0
+
+    return coding_time / total_time * 100
 
 
 daily_time = calculate_daily_time(coding_activity)
+
+
+for language, sessions in coding_activity.items():
+    total_time = calculate_total_time(sessions)
+    hours, minutes = convert_minutes(total_time)
+    percent_time = calculate_percentage(total_time, daily_time)
+    print(f"{language:<10} -> {hours}h {minutes}m ({percent_time:.2f}%)")
+
+
 daily_hours, daily_minutes = convert_minutes(daily_time)
 print(f"\nTotal coding time {daily_hours}h {daily_minutes}m")
 
