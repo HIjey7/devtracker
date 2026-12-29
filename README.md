@@ -4,123 +4,124 @@
 
 **Track your coding. Build your habits. Level up your skills.**
 
-![Python](https://img.shields.io/badge/Python-3.14-3776AB?style=for-the-badge&logo=python&logoColor=white)
-![Status](https://img.shields.io/badge/Status-In_Development-F59E0B?style=for-the-badge)
-![Version](https://img.shields.io/badge/Target-v0.1-8B5CF6?style=for-the-badge)
+![Python 3.14](https://img.shields.io/badge/Python-3.14-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![In development](https://img.shields.io/badge/Status-In_Development-F59E0B?style=for-the-badge)
+![Target v0.1.0](https://img.shields.io/badge/Target-v0.1.0-8B5CF6?style=for-the-badge)
+
+[Preview](#preview) · [Quick start](#quick-start) · [Configuration](#configuration) · [Roadmap](#roadmap)
 
 </div>
 
----
+DevTracker is a Python command-line app that turns a day of coding sessions into a report. See how much time you spent on each language, which one you used most, and how close you came to your daily goal.
 
-## 📖 About
+**The current version uses sample sessions in `main.py`.** You can replace them with your own times. Automatic tracking through WakaTime and export to Obsidian are planned.
 
-DevTracker is a personal developer activity tracker designed to
-make programming progress visible and learning more rewarding.
+## Preview
 
-The project starts as a simple Python CLI application and will
-gradually evolve into a full-featured backend service.
-
-The ultimate goal is to turn everyday coding into a measurable
-and motivating journey.
-
-## 🎯 Planned Features
-
-- 📊 Coding activity statistics
-- ⏱️ Daily and weekly coding goals
-- 🌳 Programming language progression
-- ⚡ Experience points and leveling system
-- 🏆 Achievements and milestones
-- 🔥 Coding streaks
-- 📈 Productivity analytics
-- 🔗 WakaTime and Obsidian integration
-
-## 🖥️ Preview
-
-Planned CLI interface for the first release.
+The sample sessions add up to 3 hours and 32 minutes. With a two-hour goal, the bar fills up and the percentage keeps counting.
 
 ```text
-⚡ DevTracker v0.1
-Sunday, December 27, 2026
+---------- DevTracker ----------
 
-Welcome back, Maxim!
+Python     -> 1h 50m (51.89%)
+SQL        -> 0h 35m (16.51%)
+Bash       -> 0h 47m (22.17%)
+JavaScript -> 0h 20m (9.43%)
 
-TODAY
-  Coding time       1h 24m
-  Main language     Python
-  Daily goal        60 min
-  Progress          140%
+Total coding time 3h 32m
+Top language -> Python (1h 50m)
 
-LANGUAGES
-  Python            64 min
-  SQL               15 min
-  Bash               5 min
+---------- DAILY GOAL ----------
 
-  [████████████████████] 100%
+Target          2h 0m
+Current         3h 32m
+Progress        176.67%
+Status          Goal completed!
 
-  Daily goal completed!
+[████████████████████]
+
+--------------------------------
 ```
 
-## 🗺️ Roadmap
+## Quick start
+
+Download or clone the repository and open a terminal in the folder containing `main.py`. The project uses Python 3.14 and requires no third-party packages.
+
+**Windows**
+
+```powershell
+py main.py
+```
+
+**macOS and Linux**
+
+```bash
+python3 main.py
+```
+
+The report prints to the terminal. You can run the demo without a WakaTime account or an API key.
+
+## Configuration
+
+Edit these two values in `main.py`, save the file, and run it again.
+
+| Setting | Location | What to enter |
+| --- | --- | --- |
+| `DAILY_GOAL` | Top of the file | A positive number of minutes. The default is `120` (2 hours). |
+| `coding_activity` | Inside `main()` | A dictionary of languages and session lengths in whole minutes. |
+
+For example, to record two Python sessions and one SQL session, replace the sample dictionary inside `main()` with the following, keeping the indentation.
+
+```python
+    coding_activity: dict[str, list[int]] = {
+        "Python": [25, 35],
+        "SQL": [30],
+    }
+```
+
+This gives you 90 minutes of coding time, or 75% of the default goal. Python accounts for 60 of those minutes.
+
+## Report details
+
+- **Language share** measures each language against the total time coded that day.
+- **Top language** goes to the first language listed if two or more tie for the lead. When the total is zero, the report shows `No activity`.
+- **Goal progress** measures total coding time against the daily goal. The 20-cell bar stops at 100%, while the percentage shows the full result.
+
+| Daily progress | Status |
+| --- | --- |
+| 0% | Not started |
+| Above 0% and below 50% | Keep going |
+| 50% to below 100% | Almost there |
+| 100% or more | Goal completed! |
+
+## Roadmap
+
+I started DevTracker to learn Python by building a tool I could use every day. The plan is to grow the CLI into a backend service, one working version at a time.
 
 | Version | Milestone | Status |
-|:-------:|-----------|:------:|
-| v0.1 | Coding Statistics | 🟡 In progress |
-| v0.2 | Interactive CLI | ⚪ Planned |
-| v0.3 | Progression System | ⚪ Planned |
-| v0.4 | Local Storage | ⚪ Planned |
-| v0.5 | WakaTime Integration | ⚪ Planned |
-| v0.6 | Obsidian Integration | ⚪ Planned |
-| v0.7 | Database Integration | ⚪ Planned |
-| v0.8 | REST API | ⚪ Planned |
-| v0.9 | Automated Testing | ⚪ Planned |
-| v1.0 | Production Release | ⚪ Planned |
+| --- | --- | --- |
+| **v0.1.0** | **Coding statistics and daily goals** | 🟡 Preparing release |
+| v0.2.0 | Interactive CLI | Planned |
+| v0.3.0 | Language levels, XP, streaks and achievements | Planned |
+| v0.4.0 | Local storage and session history | Planned |
+| v0.5.0 | WakaTime integration | Planned |
+| v0.6.0 | Obsidian export | Planned |
+| v0.7.0 | PostgreSQL and SQLAlchemy | Planned |
+| v0.8.0 | REST API with FastAPI | Planned |
+| v0.9.0 | Automated tests with pytest | Planned |
+| v1.0.0 | Production release with Docker | Planned |
 
-## 🚧 Current Development
+## Inspiration
 
-### v0.1 — Coding Statistics
-
-- [x] Initialize project
-- [x] Configure Git repository
-- [x] Set up virtual environment
-- [x] Calculate total coding time
-- [x] Identify the most used language
-- [ ] Calculate daily goal progress
-- [x] Format coding time
-- [ ] Display daily statistics
-
-## 🛠️ Tech Stack
-
-### Current
-
-![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
-![Git](https://img.shields.io/badge/Git-F05032?style=flat-square&logo=git&logoColor=white)
-![PyCharm](https://img.shields.io/badge/PyCharm-000000?style=flat-square&logo=pycharm&logoColor=white)
-
-### Planned
-
-![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white)
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white)
-![SQLAlchemy](https://img.shields.io/badge/SQLAlchemy-D71F00?style=flat-square&logo=sqlalchemy&logoColor=white)
-![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white)
-![Pytest](https://img.shields.io/badge/Pytest-0A9EDC?style=flat-square&logo=pytest&logoColor=white)
-
-## 💡 Inspiration
-
-Inspired by [Coding Progression System](https://github.com/code-nikITa/coding-progression-system)
-by code-nikITa.
-
-## 👨‍💻 Author
-
-**Maxim Syurkov**
-
-GitHub — [@HIjey7](https://github.com/HIjey7)
+[**Coding Progression System**](https://github.com/code-nikITa/coding-progression-system) by [@code-nikITa](https://github.com/code-nikITa) inspired the idea of turning daily coding time into visible progress.
 
 ---
 
 <div align="center">
 
-*Started on December 27, 2026.*
+**Maxim Syurkov** · [@HIjey7](https://github.com/HIjey7)  
+Started on December 27, 2026
 
-**Consistency over perfection.**
+*Consistency over perfection.*
 
 </div>
