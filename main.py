@@ -48,8 +48,7 @@ def calculate_percentage(coding_time: int, total_time: int) -> float:
 
 
 def calculate_goal_progress(daily_time: int, daily_goal: int = DAILY_GOAL) -> float:
-    goal_progress = calculate_percentage(daily_time, daily_goal)
-    return goal_progress
+    return calculate_percentage(daily_time, daily_goal)
 
 
 def get_goal_status(goal_progress: float) -> str:
@@ -57,7 +56,7 @@ def get_goal_status(goal_progress: float) -> str:
         return "Not started"
     if goal_progress < 50:
         return "Keep going"
-    elif goal_progress < 100:
+    if goal_progress < 100:
         return "Almost there"
     return "Goal completed!"
 
@@ -65,7 +64,7 @@ def get_goal_status(goal_progress: float) -> str:
 def generate_progress_bar(goal_progress: float, length: int = 20) -> str:
     goal_progress = min(goal_progress, 100)
     goal_progress = max(goal_progress, 0)
-    filled_count = int(length* goal_progress / 100)
+    filled_count = int(length * goal_progress / 100)
     filled = "█" * filled_count
     empty = "░" * (length - filled_count)
     progress_bar = filled + empty
