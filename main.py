@@ -1,3 +1,5 @@
+print("\n---------- DevTracker ----------\n")
+
 DAILY_GOAL = 120
 
 coding_activity: dict[str, list[int]] = {
@@ -64,10 +66,23 @@ def get_goal_status(goal_progress: float) -> str:
     return "Goal completed!"
 
 
+def generate_progress_bar(goal_progress: float, length_progress_bar: int = 20) -> str:
+    goal_progress = min(goal_progress, 100)
+    goal_progress = max(goal_progress, 0)
+    filled_count = int(length_progress_bar * goal_progress / 100)
+    filled = "█" * filled_count
+    empty = "░" * (length_progress_bar - filled_count)
+    progress_bar = filled + empty
+
+    return progress_bar
+
+
 daily_time = calculate_daily_time(coding_activity)
 daily_goal_progress = calculate_goal_progress(daily_time)
 daily_goal_status = get_goal_status(daily_goal_progress)
 goal_hours, goal_minutes = convert_minutes(DAILY_GOAL)
+
+progress_bar = generate_progress_bar(daily_goal_progress)
 
 
 for language, sessions in coding_activity.items():
@@ -91,5 +106,6 @@ print(
     f"{'Current':<15} {daily_hours}h {daily_minutes}m\n"
     f"{'Progress':<15} {daily_goal_progress:.2f}%\n"
     f"{'Status':<15} {daily_goal_status}\n"
+    f"\n[{progress_bar}]\n"
     "\n--------------------------------"
 )
