@@ -24,7 +24,6 @@ def calculate_daily_time(activity: dict[str, list[int]]) -> int:
 def convert_minutes(total_time: int) -> tuple[int, int]:
     hours = total_time // 60
     minutes = total_time % 60
-
     return hours, minutes
 
 
@@ -39,14 +38,12 @@ def get_top_language(activity: dict[str, list[int]]) -> tuple[str, int]:
             best_time = total_time
     if best_language is None or best_time is None or best_time == 0:
         return "No activity", 0
-    else:
-        return best_language, best_time
+    return best_language, best_time
 
 
 def calculate_percentage(coding_time: int, total_time: int) -> float:
     if total_time <= 0:
         return 0.0
-
     return coding_time / total_time * 100
 
 
@@ -58,22 +55,20 @@ def calculate_goal_progress(daily_time: int, daily_goal: int = DAILY_GOAL) -> fl
 def get_goal_status(goal_progress: float) -> str:
     if goal_progress <= 0:
         return "Not started"
-    elif 0 < goal_progress < 50:
+    if goal_progress < 50:
         return "Keep going"
-    elif 50 <= goal_progress < 100:
+    elif goal_progress < 100:
         return "Almost there"
-
     return "Goal completed!"
 
 
-def generate_progress_bar(goal_progress: float, length_progress_bar: int = 20) -> str:
+def generate_progress_bar(goal_progress: float, length: int = 20) -> str:
     goal_progress = min(goal_progress, 100)
     goal_progress = max(goal_progress, 0)
-    filled_count = int(length_progress_bar * goal_progress / 100)
+    filled_count = int(length* goal_progress / 100)
     filled = "█" * filled_count
-    empty = "░" * (length_progress_bar - filled_count)
+    empty = "░" * (length - filled_count)
     progress_bar = filled + empty
-
     return progress_bar
 
 
@@ -81,7 +76,6 @@ daily_time = calculate_daily_time(coding_activity)
 daily_goal_progress = calculate_goal_progress(daily_time)
 daily_goal_status = get_goal_status(daily_goal_progress)
 goal_hours, goal_minutes = convert_minutes(DAILY_GOAL)
-
 progress_bar = generate_progress_bar(daily_goal_progress)
 
 
