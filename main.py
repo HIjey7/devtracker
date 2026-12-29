@@ -1,7 +1,9 @@
+DAILY_GOAL = 120
+
 coding_activity: dict[str, list[int]] = {
     "Python": [25, 40, 15, 30],
     "SQL": [15, 20],
-    "Bash": [35, 54, 77],
+    "Bash": [20, 10, 17],
     "JavaScript": [12, 8],
 }
 
@@ -46,7 +48,26 @@ def calculate_percentage(coding_time: int, total_time: int) -> float:
     return coding_time / total_time * 100
 
 
+def calculate_goal_progress(daily_time: int, daily_goal: int = DAILY_GOAL) -> float:
+    goal_progress = calculate_percentage(daily_time, daily_goal)
+    return goal_progress
+
+
+def get_goal_status(goal_progress: float) -> str:
+    if goal_progress <= 0:
+        return "Not started"
+    elif 0 < goal_progress < 50:
+        return "Keep going"
+    elif 50 <= goal_progress < 100:
+        return "Almost there"
+
+    return "Goal completed!"
+
+
 daily_time = calculate_daily_time(coding_activity)
+daily_goal_progress = calculate_goal_progress(daily_time)
+daily_goal_status = get_goal_status(daily_goal_progress)
+goal_hours, goal_minutes = convert_minutes(DAILY_GOAL)
 
 
 for language, sessions in coding_activity.items():
@@ -63,3 +84,12 @@ print(f"\nTotal coding time {daily_hours}h {daily_minutes}m")
 best_language, best_time = get_top_language(coding_activity)
 top_hours, top_minutes = convert_minutes(best_time)
 print(f"Top language -> {best_language} ({top_hours}h {top_minutes}m)")
+
+print("\n---------- DAILY GOAL ----------\n")
+print(
+    f"{'Target':<15} {goal_hours}h {goal_minutes}m\n"
+    f"{'Current':<15} {daily_hours}h {daily_minutes}m\n"
+    f"{'Progress':<15} {daily_goal_progress:.2f}%\n"
+    f"{'Status':<15} {daily_goal_status}\n"
+    "\n--------------------------------"
+)
