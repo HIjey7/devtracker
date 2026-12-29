@@ -1,7 +1,10 @@
+"""Track daily coding activity and display progress toward a daily goal."""
+
 DAILY_GOAL = 120
 
 
 def main() -> None:
+    """Display coding statistics and daily goal progress."""
     coding_activity: dict[str, list[int]] = {
         "Python": [25, 40, 15, 30],
         "SQL": [15, 20],
@@ -41,10 +44,12 @@ def main() -> None:
 
 
 def calculate_total_time(sessions: list[int]) -> int:
+    """Return the total duration of coding sessions in minutes."""
     return sum(sessions)
 
 
 def calculate_daily_time(activity: dict[str, list[int]]) -> int:
+    """Calculate the total daily coding time in minutes across all languages."""
     total_time = 0
     for sessions in activity.values():
         total_time += calculate_total_time(sessions)
@@ -52,12 +57,18 @@ def calculate_daily_time(activity: dict[str, list[int]]) -> int:
 
 
 def convert_minutes(total_time: int) -> tuple[int, int]:
+    """Convert total minutes into hours and remaining minutes."""
     hours = total_time // 60
     minutes = total_time % 60
     return hours, minutes
 
 
 def get_top_language(activity: dict[str, list[int]]) -> tuple[str, int]:
+    """Return the language with the most coding time and its duration in minutes.
+
+    Return ("No activity", 0) if there is no recorded coding time.
+    If multiple languages have the same maximum time, return the first one.
+    """
     best_language = None
     best_time = None
 
@@ -72,16 +83,26 @@ def get_top_language(activity: dict[str, list[int]]) -> tuple[str, int]:
 
 
 def calculate_percentage(coding_time: int, total_time: int) -> float:
+    """Calculate coding time as a percentage of the total time.
+
+    Return 0.0 if the total time is zero or negative.
+    """
     if total_time <= 0:
         return 0.0
     return coding_time / total_time * 100
 
 
 def calculate_goal_progress(daily_time: int, daily_goal: int = DAILY_GOAL) -> float:
+    """Calculate daily goal completion as a percentage.
+
+    Both time values are measured in minutes.
+    Progress may exceed 100 percent.
+    """
     return calculate_percentage(daily_time, daily_goal)
 
 
 def get_goal_status(goal_progress: float) -> str:
+    """Return a status message based on the daily goal completion percentage."""
     if goal_progress <= 0:
         return "Not started"
     if goal_progress < 50:
@@ -92,6 +113,11 @@ def get_goal_status(goal_progress: float) -> str:
 
 
 def generate_progress_bar(goal_progress: float, length: int = 20) -> str:
+    """Generate a text-based progress bar of the specified length.
+
+    Limit the displayed progress to a range of 0 to 100 percent.
+    The default bar length is 20 characters.
+    """
     goal_progress = min(goal_progress, 100)
     goal_progress = max(goal_progress, 0)
     filled_count = int(length * goal_progress / 100)
