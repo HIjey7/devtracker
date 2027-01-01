@@ -3,46 +3,6 @@
 DAILY_GOAL = 120
 
 
-def main() -> None:
-    """Display coding statistics and daily goal progress."""
-    coding_activity: dict[str, list[int]] = {
-        "Python": [25, 40, 15, 30],
-        "SQL": [15, 20],
-        "Bash": [20, 10, 17],
-        "JavaScript": [12, 8],
-    }
-    print("\n---------- DevTracker ----------\n")
-
-    daily_time = calculate_daily_time(coding_activity)
-    daily_goal_progress = calculate_goal_progress(daily_time)
-    daily_goal_status = get_goal_status(daily_goal_progress)
-    goal_hours, goal_minutes = convert_minutes(DAILY_GOAL)
-    progress_bar = generate_progress_bar(daily_goal_progress)
-
-    for language, sessions in coding_activity.items():
-        total_time = calculate_total_time(sessions)
-        hours, minutes = convert_minutes(total_time)
-        percent_time = calculate_percentage(total_time, daily_time)
-        print(f"{language:<10} -> {hours}h {minutes}m ({percent_time:.2f}%)")
-
-    daily_hours, daily_minutes = convert_minutes(daily_time)
-    print(f"\nTotal coding time {daily_hours}h {daily_minutes}m")
-
-    best_language, best_time = get_top_language(coding_activity)
-    top_hours, top_minutes = convert_minutes(best_time)
-    print(f"Top language -> {best_language} ({top_hours}h {top_minutes}m)")
-
-    print("\n---------- DAILY GOAL ----------\n")
-    print(
-        f"{'Target':<15} {goal_hours}h {goal_minutes}m\n"
-        f"{'Current':<15} {daily_hours}h {daily_minutes}m\n"
-        f"{'Progress':<15} {daily_goal_progress:.2f}%\n"
-        f"{'Status':<15} {daily_goal_status}\n"
-        f"\n[{progress_bar}]\n"
-        "\n--------------------------------"
-    )
-
-
 def calculate_total_time(sessions: list[int]) -> int:
     """Return the total duration of coding sessions in minutes."""
     return sum(sessions)
@@ -125,6 +85,46 @@ def generate_progress_bar(goal_progress: float, length: int = 20) -> str:
     empty = "░" * (length - filled_count)
     progress_bar = filled + empty
     return progress_bar
+
+
+def main() -> None:
+    """Display coding statistics and daily goal progress."""
+    coding_activity: dict[str, list[int]] = {
+        "Python": [25, 40, 15, 30],
+        "SQL": [15, 20],
+        "Bash": [20, 10, 17],
+        "JavaScript": [12, 8],
+    }
+    print("\n---------- DevTracker ----------\n")
+
+    daily_time = calculate_daily_time(coding_activity)
+    daily_goal_progress = calculate_goal_progress(daily_time)
+    daily_goal_status = get_goal_status(daily_goal_progress)
+    goal_hours, goal_minutes = convert_minutes(DAILY_GOAL)
+    progress_bar = generate_progress_bar(daily_goal_progress)
+
+    for language, sessions in coding_activity.items():
+        total_time = calculate_total_time(sessions)
+        hours, minutes = convert_minutes(total_time)
+        percent_time = calculate_percentage(total_time, daily_time)
+        print(f"{language:<10} -> {hours}h {minutes}m ({percent_time:.2f}%)")
+
+    daily_hours, daily_minutes = convert_minutes(daily_time)
+    print(f"\nTotal coding time {daily_hours}h {daily_minutes}m")
+
+    best_language, best_time = get_top_language(coding_activity)
+    top_hours, top_minutes = convert_minutes(best_time)
+    print(f"Top language -> {best_language} ({top_hours}h {top_minutes}m)")
+
+    print("\n---------- DAILY GOAL ----------\n")
+    print(
+        f"{'Target':<15} {goal_hours}h {goal_minutes}m\n"
+        f"{'Current':<15} {daily_hours}h {daily_minutes}m\n"
+        f"{'Progress':<15} {daily_goal_progress:.2f}%\n"
+        f"{'Status':<15} {daily_goal_status}\n"
+        f"\n[{progress_bar}]\n"
+        "\n--------------------------------"
+    )
 
 
 if __name__ == "__main__":
