@@ -87,6 +87,32 @@ def generate_progress_bar(goal_progress: float, length: int = 20) -> str:
     return progress_bar
 
 
+def run_menu() -> None:
+    """Display the main menu and handle user input."""
+    while True:
+        print(
+            "\n==================================\n"
+            f"{'DevTracker':^34}\n"
+            "==================================\n"
+        )
+        print(
+            "\n1. View statistics\n"
+            "2. Add coding session\n"
+            "3. Manage languages\n"
+            "4. Change daily goal\n"
+            "5. Reset daily statistics\n"
+            "0. Exit\n\n"
+        )
+        choice = input("Select an option: ")
+
+        if choice not in ("0", "1", "2", "3", "4", "5"):
+            print("Invalid value. Check your input.")
+
+        if choice == "0":
+            print("Thank you for using DevTracker!")
+            break
+
+
 def main() -> None:
     """Display coding statistics and daily goal progress."""
     coding_activity: dict[str, list[int]] = {
@@ -129,3 +155,4 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+    run_menu()
