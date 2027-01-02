@@ -107,6 +107,7 @@ def run_menu() -> None:
 
         if choice not in ("0", "1", "2", "3", "4", "5"):
             print("Invalid value. Check your input.")
+            continue
 
         if choice == "0":
             print("Thank you for using DevTracker!")
